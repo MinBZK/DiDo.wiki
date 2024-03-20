@@ -4,16 +4,13 @@
 Je weet hoe gitlab, vscode en de terminal werken. 
 
 ## Inleiding
-DiDo gaat over het snel en geautomatiseerd inlezen van tabellen van leveranciers in een Postgres database. Dat doe je door een aantal stappen te doorlopen. 
-
-De operationele datalaag (ODL) heeft als doel een uniforme en betrouwbare opslag te organiseren van de gegevens die je van je leverancier krijgt. Die levert eenmalig of vaker tabellen in .csv formaat (gescheiden door punt-komma's). Die tabellen worden in postgres ingelezen op basis van je [configuratiefile](<Config file>). Tevens wordt er dokumentatie gegenereerd die je in de wiki van jouw projekt kunt plaatsen.
+DiDo gaat over het snel en geautomatiseerd inlezen van tabellen van leveranciers in de [Operationele DataLaag (ODL)](https://github.com/MinBZK/odl) van een Postgres database. De operationele datalaag (ODL) heeft als doel een uniforme en betrouwbare opslag te organiseren van de gegevens die je van je leverancier krijgt. Die levert eenmalig of vaker tabellen in .csv formaat (gescheiden door punt-komma's). Die tabellen worden in postgres ingelezen op basis van je [configuratiefile](<Config file>). Tevens wordt er dokumentatie gegenereerd die je in de wiki van jouw projekt kunt plaatsen.
 
 **Disclaimer:**
 Deze beschrijving zal nog vaak wijzigen omdat het projekt nog vaak verandert en deze beschrijving verouderd blijkt te zijn. Mochten zaken niet duidelijk zijn of niet kloppen maak dan een issue aan.
 
 ## Projektfolder
-Alle acties van DiDo vinden plaats vanuit een projekt. Die maak je aan in Gitlab als leeg projekt (dat is althans het makkelijkst). Vervolgens
-moet je dit Gitlab projekt klonen, dat doe je in de shell van vscode. Het beste kun je onder jouw basisfolder (/data/gebruikersnaam) je eigen projectenfolder aanmaken (bijv. `projekten`). In die folder kloon je vervolgens jouw lege projekt. 
+Alle acties van DiDo vinden plaats vanuit een projekt. Die maak je aan in Gitlab/Github als leeg projekt (dat is althans het makkelijkst). Vervolgens moet je dit Gitlab projekt klonen, dat doe je in de shell van vscode. Het beste kun je onder jouw basisfolder (/data/gebruikersnaam) je eigen projectenfolder aanmaken (bijv. `projekten`). In die folder kloon je vervolgens jouw lege projekt. 
 
 De volgende stap is het "DiDo-klaar" maken van de het nieuw gekloonde projekt. Dat doe je met dido_init.py. 
 
