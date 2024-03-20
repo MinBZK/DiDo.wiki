@@ -4,7 +4,7 @@ Leveringsperiodes zijn uniek binnen leveringen. Eenmaal aangeleverd dan kan deze
 
  |  Kode | Periode | Formaat | Voorbeelden | 
  | ----- | ----- | ----- | ----- | 
- | J | Jaarlijks | YYYY | 2023, 2024 | 
+ | J | Jaarlijks | YYYY-J | 2023, 2024 | 
  | H | Halfjaarlijks | YYYY-H[1\|2] | 2020-H1, 2023-H2 | 
  | Q | Kwartaallijks | YYYY-Q[1..4] | 2021-Q2 | 
  | M | Maandelijks | YYYY-M[01..12] | 2021-M02, 1992-M11 | 
