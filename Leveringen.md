@@ -11,7 +11,7 @@ DELIVERIES:
     delivery_2023-Q2:
       code_bronbestand: LEVDATA
       levering_leveringsdatum: 2024-02-29
-      data_file: s3://s3_dgdoobi_dwh_sta_prd/personeel/jopi/ftpes_productie/salaris/20240229_ZBIOSAL01_Salaris_editie_20230630.CSV
+      data_file: s3://s3_dgdoobi_dwh_sta_prd/personeel/jopi/ftpes_productie/salaris/20240229_data.CSV
       # data_file: test-bestand.CSV
       data_check: yes
       origin:
