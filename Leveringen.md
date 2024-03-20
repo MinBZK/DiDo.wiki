@@ -134,12 +134,8 @@ De achterliggende reden is dat Postgres op geen enkele manier een komma acceptee
 ```
 RENAME_DATA:
   leverancier:
-    pds_datum_ambtsjubileum: {"re": True, "^00000000$":"99991231", "^0$": "99991231", "^$": "99991231"}
-    datum_uit_dienst:        {"re": True, "^00000000$":"99991231", "^0$": "99991231", "^$": "99991231"}
-    deeltijdfactor_in:       {"re": True, "(.*)-": "-\\1"}
+    kalenderdag:             {"re": True, "^00000000$":"99991231", "^0$": "99991231", "^$": "99991231"}
     leeftijd_in_jaren:       {"re": True, "(.*)-": "-\\1"}
-    functie:                 {"re": True, "(.*)-": "-\\1"}
-    bedrag:                  {"re": True, "(.*)-": "-\\1"}
     aantal:                  {"re": True, "(.*)-": "-\\1"}```
 ```
 Deze optie maakt het mogelijk om data te wijzigen die anders tot fouten zouden leiden bij het inlezen door Postgres. P-Direkt levert data aan waarin in een datum veld 8 nullen, of 1 nul, of een leeg veld betekent dat de data missing is. In alle gevallen lleidt dat toto het afbreken van het inleesproces door Postgres. Om dat te voorkomen worden sommige datumkolommen `gerenamed` naar `99991231` (in ons geval de definitie van missing data). 
