@@ -13,9 +13,9 @@ Daarnaast zijn er een aantal hulpprogramma's die het omgaan met leveranciers en 
 
 Uitgangspunt van DiDo is dat data wordt opgeslagen als een tabel in Postgres. Daartoe moet eerst die tabel worden gedefinieerd. Daar zijn de volgende onderdelen voor nodig:
 - een DiDo projeckt in Gitlab. Dat projekt wordt gekloond in jouw `projects` directory. Lees de [snelstart](Snelstart) hoe je snel; zo'n projekt kunt aanmaken.
-- Er is een [config file](Config file) waarin de definities te vinden zijn, ook wordt verwezen naar de [schemafile](Schema file) en [meta definities](Meta file)
+- Er is een [config file](<Config file>) waarin de definities te vinden zijn, ook wordt verwezen naar de [schemafile](<Schema file>) en [meta definities](<Meta file>)
 - Er is een [dataschema](Schemafile) met de beschrijvingen van de kolommen van de tabel.
-- Er is een [metafile](Meta file) waarin gegevens over de in te richten tabel te vinden zijn.
+- Er is een [metafile]<Meta file>) waarin gegevens over de in te richten tabel te vinden zijn.
 - Met het programma `dido_create_tables.py` kun je de tabellen aanmaken. Je moet aan `dido_create_tables` de `-p` parameter opgeven gevolgd door het pad waar het projekt is te vinden.
 
 Van elke tabel moet minstens worden gedefinieerd:
@@ -42,7 +42,7 @@ Goede controle op de definitie belangrijk. Wijzigen achteraf is (nog) niet mogel
 
 ## 2. Data inlezen
 
-Data wordt als een levering aangeleverd door een leverancier en opgeslagen in een s3-bucket. Elke levering moet voldoen aan de definities zoals die zijn opgeslagen in de database. In de [leveringsfile](Delivery file) wordden de specifieke eigenschappen beschreven van deze levering, zoals de datum waarop deze geleverd is, de tekenset, etc.
+Data wordt als een levering aangeleverd door een leverancier en opgeslagen in een s3-bucket. Elke levering moet voldoen aan de definities zoals die zijn opgeslagen in de database. In de [leveringsfile](<Delivery file>) worden de specifieke eigenschappen beschreven van deze levering, zoals de datum waarop deze geleverd is, de tekenset, etc.
 
 Vervolgens leest DiDo de data in. De data *moet* voldoen aan de data-definitie. Tijdens het inlezen wordt daarop gecontroleerd.
 
@@ -73,9 +73,9 @@ Dit gebeurt allemaal op de achtergrond. Dat maakt het mogelijk specifieke leveri
 ## 4. En verder...
 
 - [Snelstart](Snelstart) voor het inrichten van een eigen project met ODL.
-- [Werken met DiDo](Werken met d3g) - Beschrijft hoe je DiDo gebruikt om automatisch je database en dokumentatie op te zetten.
-- [Nieuw project](Nieuw project) - Aanmaken van een nieuw project.
-- [Projectstruktuur](Projectstruktuur) - Beschrijving van de projeckstruktuur
-- [Verwerken levering](Verwerken levering) - Een nieuwe levering door DiDo laten controleren en opslaan in de database
-- Files - [schemafile](Schemafile), [metafile](Meta file), [bootstrapfile](Bootstrapfile), [configfile](Config file)
-- [Logisch model](Logisch Model Datawarehouse) - Datamodel van de Operationele DataLaag.
+- [Werken met DiDo](<Werken met DiDo>) - Beschrijft hoe je DiDo gebruikt om automatisch je database en dokumentatie op te zetten.
+- [Nieuw project](<Nieuw project>) - Aanmaken van een nieuw project.
+- [Projektstruktuur](Projektstruktuur) - Beschrijving van de projekstruktuur
+- [Verwerken levering](<Verwerken levering>) - Een nieuwe levering door DiDo laten controleren en opslaan in de database
+- Files - [schemafile](Schemafile), [metafile](<Meta file>), [bootstrapfile](Bootstrapfile), [configfile](<Config file>)
+- [Logisch model ODL](<Logisch Model ODL) - Datamodel van de Operationele DataLaag.
