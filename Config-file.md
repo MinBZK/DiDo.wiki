@@ -29,13 +29,18 @@ SUPPLIERS:
 In het bovenstaande voorbeeld is er een leverancier `leverancier_1` met als als schemafile `Bronanalyse_Leverancier_1`. Dat betekent een aantal zaken:
 - de root directory bevat een subdirectory `leverancier_1`
 - deze bevat twee files
-  - de [schemafile](Schemafile) `Bronanalyse_Leverancier_1.meta.csv`
+  - de [schemafile](Schemafile) `Bronanalyse_Leverancier_1.schema.csv`
   - de [metafile](Metafile) `Bronanalyse_Leverancier_1.meta.csv`
 
 
 ## Datatype conversie
-D3g staat slechts een beperkt aantal postgrestypes toe. Het kan zijn dat je datadefinities hebt uit bijvoorbeeld MSSQL of MariaDB die geconverteerd moeten worden naar postgres. Dit kan in beperkte mate worden gespecificeerd met de key DATATYPES gevolgd door een lijst met onder elkaar staande types als  \<leverancier datatype>:\<postgres datatype>.
+DiDo staat een beperkt aantal postgrestypes toe. Welke types dat zijn wordt gedefinieerd in de [dido.yaml file](DiDo bootstrap file) in de config ditrectory van het dido projekt zelf (dus niet jouw voorbeeldprojekt dat we nu aan het nespreken zijn). De DiDo-beheerder kan de types naar jouw wens aanpassen. 
 
+Het kan zijn dat je datadefinities hebt uit bijvoorbeeld MSSQL of MariaDB die geconverteerd moeten worden naar postgres. Dit kan in beperkte mate worden gespecificeerd met de key DATATYPES gevolgd door een lijst met onder elkaar staande types als  \<leverancier datatype>:\<postgres datatype>. Een 1-op-1 conversie is niet zo moeilijk, complexere conversies zul je met de hand moeten doen.
+
+Datatype conversie vindt alleen plaats als in de schemafile de kolom `datatype` leeg is en `leverancier_kolomtype` een waarde bevat. In dat geval wordt de waarde van `leverancier_kolomtype` vertaald naar `datatype`. Mocht je een afwijkend datatype willen voor een bepaalde rij in de [schemafile](Schemafile) dan hoef je deze alleen maaar te specificeren in `datatype`. Een vertaling vindt alleen plaats als `datatype` leeg is.
+
+Voorbeeld van de conversie van SAP-HANA data definities naar Postgres definities.
 ```
 # Allows conversion from leverancier_kolomtype to datatype when datatype is empty
 DATATYPES:
@@ -80,19 +85,19 @@ HOST: development
 ```
 De [credentials](Credentials) worden als volgt opgehaald: eerst worden gekeken naar de .pgpass file in de user home directory. Indien .pgpass niet bestaat dan worden de credentials opgehaald uit de .env file in de config directory (POSTGRES_USER en POSTGRES_PASSWORD). 
 
-De gebruiker kan een development server gebruiken of de productieserver. Dat wordt aangegeven met `HOST:` gevolgd door `production` of `development`.
+De gebruiker kan een development server gebruiken of de productieserver. Dat wordt aangegeven met `HOST:` gevolgd door `production` of `development`. Wat de adressen van deze servers zijn wordt gespecificeerd in de [dido.yaml file](DiDo bootstrap file).
 
 ## Dokumentatie
-DiDo genereert op basis van de schema- en metafiles dokumentatie in markdown formaat. Dat is handig voor dokumentatiedoeleinden. In principe worden alle kolommen gettond in die dokumentatie. Als je behoefte hebt
-aan slechts een beperkt aantal kolommen in de dokumentatie, specificeer dan welke kolommen je wilt zien
-in de columns optie. Als deze leeg is worden alle kolommen getoond.     
+DiDo genereert op basis van de schema- en metafiles dokumentatie in markdown formaat. In principe worden alle kolommen getoond in die dokumentatie. Als je behoefte hebt aan slechts een beperkt aantal kolommen in de dokumentatie, of kolommen in een andere volgorde, specificeer dan welke kolommen je wilt zien in welke volgorde in de columns optie. Als deze een sterretje is ('*') is worden alle kolommen getoond.     
 
 ```
 # columns to show in documentation
-COLUMNS:  []
+COLUMNS:  ['*']
 ```
 
 ## Tabel specificaties
+**Deze informatie is slechts ter volledigheid, negeer deze. Editing kan voor grote schade zorgen**
+
 De TABLES specificatie definieert de tabellen. De betekenis van de keys is als volgt:
 - table_root - wordt gfebruikt om iedere tabelnaam te construeren
 - comment - indien <odl> dan wordt het uit de odl gehaald
