@@ -15,25 +15,16 @@ Een DiDo programma wordt als volgt uitgevoerd:
 ```
 python3.9 dido_create_tables.py --project <projectfolder>
 ```
+
 Elk programma kent een of meer opties. Hiermee kan de gebruiker een aantal zaken aan het programma meegeven of het verloop van de uitvoering veranderen.
 
 ## Projekt folder
-Alle acties van DiDo vinden plaats vanuit een projekt, in elk DiDo programma geef je die aan met --project. Die maak je aan in Gitlab als leeg projekt (dat is althans het makkelijkst) onder een bepaalde groep, bijvoorbeeld `ruimte`, `personeel` of `vervoer`, bijvoorbeeld het projekt `voorbeeld` onder `personeel`.
-
-Nu moet je dit Gitlab projekt klonen, dat doe je in de shell van vscode. Het beste kun je onder jouw basisfolder (/data/gebruikersnaam) je eigen projectenfolder aanmaken (bijv. `projekten`) en daaronder dezelfde groepen als in Gitlab, dus: /data/gebruikersnaam/projekten/personeel. In die folder kloon je vervolgens jouw lege project, bijvoorbeeld `voorbeeld`. Dan initialiseer je deze folder zo:
-```
-python3.9 dido_init.py --project /data/gebruikersnaam/projekten/personeel/voorbeeld
-```
-Of je importeert data:
-```
-python3.9 dido_import.py --project /data/gebruikersnaam/projekten/personeel/voorbeeld
-```
-
+Alle acties van DiDo vinden plaats vanuit een projekt, in elk DiDo programma geef je die aan met -p/--project. Zie [snelstart](Snelstart) hoe een DiDo projekt aan te maken.
 
 ## Opties
 | Optie | Korte optie | Betekenis | Programma's |
 | ------ | ------ | ----- | ----- |
-| --project <folder> | -p | Geeft de projectfolder aan. Specificeer als een absoluut pad, bijv. /data/<user>/personeel/ikb | alle |
+| --project <folder> | -p | Geeft de projectfolder aan. Specificeer als een absoluut pad, bijv. /data/<user>/projekten/voorbeeld | alle |
 | --compare compare / dump | -c | - dump: er wordt een dump gemaakt van de database op een specifieke data (zie --date optie) <br>- compare: vergelijkt de toestand van de database met een eerder gedumpte file     | dido_compare |
 | --date YYY-MM-DD | -d | datum waarop een dump moet worden gemaakt of een table moet worden vergeleken | dido_compare |
 | --reset | -r | Normaal wordt logging informatie aan de logfile toegevoegd. --reset wist eerst de bestaande logfile voordat deze beschreven wordt. | alle |
