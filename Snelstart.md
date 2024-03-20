@@ -10,9 +10,9 @@ DiDo gaat over het snel en geautomatiseerd inlezen van tabellen van leveranciers
 Deze beschrijving zal nog vaak wijzigen omdat het projekt nog vaak verandert en deze beschrijving verouderd blijkt te zijn. Mochten zaken niet duidelijk zijn of niet kloppen maak dan een issue aan.
 
 ## Projektfolder
-Alle acties van DiDo vinden plaats vanuit een projekt. Die maak je aan in Gitlab/Github als leeg projekt (dat is althans het makkelijkst). Vervolgens moet je dit Gitlab projekt klonen, dat doe je in de shell van vscode. Het beste kun je onder jouw basisfolder (/data/gebruikersnaam) je eigen projectenfolder aanmaken (bijv. `projekten`). In die folder kloon je vervolgens jouw lege projekt. 
+Alle acties van DiDo vinden plaats vanuit een projekt. Die maak je aan in Gitlab/Github als leeg projekt (dat is althans het makkelijkst). Vervolgens moet je dit projekt klonen. Het beste kun je onder jouw basisfolder (/data/gebruikersnaam) je eigen projectenfolder aanmaken (bijv. `projekten`). In die folder kloon je vervolgens jouw lege projekt. 
 
-De volgende stap is het "DiDo-klaar" maken van de het nieuw gekloonde projekt. Dat doe je met dido_init.py. 
+De volgende stap is het "DiDo-klaar" maken van de het nieuw gekloonde projekt. Dat doe je met dido_init.py``. 
 
 ## Leveranciers
 DiDo Gaat uit van verschillende leveranciers bij een project die data aanleveren. Het projekt bezettingsgraad kent bijvoorbeeld 4 leveranciers: bdienst, dji, fmh en rws. Er is er altijd minimaal 1. Inventariseer wat je leveranciers zijn omdat je voor iedere leverancier informatie moet klaarzetten.
