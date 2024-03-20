@@ -42,7 +42,7 @@ Goede controle op de definitie belangrijk. Wijzigen achteraf is (nog) niet mogel
 
 ## 2. Data inlezen
 
-Data wordt als een levering aangeleverd door een leverancier en opgeslagen in een s3-bucket. Elke levering moet voldoen aan de definities zoals die zijn opgeslagen in de database. In de [leveringsfile](<Delivery file>) worden de specifieke eigenschappen beschreven van deze levering, zoals de datum waarop deze geleverd is, de tekenset, etc.
+Data wordt als een levering aangeleverd door een leverancier en opgeslagen in een s3-bucket. Elke levering moet voldoen aan de definities zoals die zijn opgeslagen in de database. In de [leveringsfile](<Leveringen>) worden de specifieke eigenschappen beschreven van deze levering, zoals de datum waarop deze geleverd is, de tekenset, etc.
 
 Vervolgens leest DiDo de data in. De data *moet* voldoen aan de data-definitie. Tijdens het inlezen wordt daarop gecontroleerd.
 
