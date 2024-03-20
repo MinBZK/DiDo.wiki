@@ -4,7 +4,7 @@
 Je weet hoe gitlab, vscode en de terminal werken. 
 
 ## Inleiding
-DiDo gaat over het snel en geautomatiseerd inlezen van tabellen van leveranciers in de [Operationele DataLaag (ODL)](https://github.com/MinBZK/odl) van een Postgres database. De operationele datalaag (ODL) heeft als doel een uniforme en betrouwbare opslag te organiseren van de gegevens die je van je leverancier krijgt. Die levert eenmalig of vaker tabellen in .csv formaat (gescheiden door punt-komma's). Die tabellen worden in postgres ingelezen op basis van je [configuratiefile](<Config file>). Tevens wordt er dokumentatie gegenereerd die je in de wiki van jouw projekt kunt plaatsen.
+DiDo gaat over het snel en geautomatiseerd inlezen van tabellen van leveranciers in de [Operationele DataLaag (ODL)](https://github.com/MinBZK/odl/wiki) van een Postgres database. De operationele datalaag (ODL) heeft als doel een uniforme en betrouwbare opslag te organiseren van de gegevens die je van je leverancier krijgt. Die levert eenmalig of vaker tabellen in .csv formaat (gescheiden door punt-komma's). Die tabellen worden in postgres ingelezen op basis van je [configuratiefile](<Config file>). Tevens wordt er dokumentatie gegenereerd die je in de wiki van jouw projekt kunt plaatsen.
 
 **Disclaimer:**
 Deze beschrijving zal nog vaak wijzigen omdat het projekt nog vaak verandert en deze beschrijving verouderd blijkt te zijn. Mochten zaken niet duidelijk zijn of niet kloppen maak dan een issue aan.
