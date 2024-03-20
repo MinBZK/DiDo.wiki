@@ -13,7 +13,7 @@ DiDo kent de volgende programma's.
 
 Een DiDo programma wordt als volgt uitgevoerd:
 ```
-python3.9 dido_create_tables.py --project <projectfolder>
+python3.9 dido_create_tables.py --project \<projectfolder>
 ```
 
 Elk programma kent een of meer opties. Hiermee kan de gebruiker een aantal zaken aan het programma meegeven of het verloop van de uitvoering veranderen.
@@ -28,18 +28,18 @@ Alle acties van DiDo vinden plaats vanuit een projekt, in elk DiDo programma gee
 | --compare compare / dump | -c | - dump: er wordt een dump gemaakt van de database op een specifieke data (zie --date optie) <br>- compare: vergelijkt de toestand van de database met een eerder gedumpte file     | dido_compare |
 | --date YYY-MM-DD | -d | datum waarop een dump moet worden gemaakt of een table moet worden vergeleken | dido_compare |
 | --reset | -r | Normaal wordt logging informatie aan de logfile toegevoegd. --reset wist eerst de bestaande logfile voordat deze beschreven wordt. | alle |
-| --supplier <supplier name> | -s | naam van de leverancier waarmee iets moet gebeuren | dido_remove_delivery, dido_kill_supplier |
-| --target <filename> | -t | Naam van de file waarin de dump plaatsvindt | dido_compare |
+| --supplier \<supplier name> | -s | naam van de leverancier waarmee iets moet gebeuren | dido_remove_delivery, dido_kill_supplier |
+| --target \<filename> | -t | Naam van de file waarin de dump plaatsvindt | dido_compare |
 | --view | -v | Laat de tabel zien die vergeleken wordt met een eerdere dump | dido_compare |
 | --yes | -y | Geef Ja op alle 'Weet u het zeker (Ja/nee)?' vragen. Nuttig voor shell scripts | dido_remove_delivery, dido_kill_supplier |
 
 ## Voorbeelden
 Initialiseer een project directory:
 ```
-python3.9 dido_init.py -p /data/gebruikersnaam/projekten/vervoer/shuttle
+python3.9 dido_init.py -p /data/gebruikersnaam/projekten/projekten/mijnprojekt/leverancier
 ```
-Genereer de tabellen en lees ze in met psql en gebruik hiervoor de ontwikkelserver (10.10.12.12). Voorts wordt aangenomen dat in die server de database vervoer bestaat. 
+Genereer de tabellen en lees ze in met psql en gebruik hiervoor de ontwikkelserver (10.10.12.12).  
 ```
-python3.9 dido_create_tables.py --project /data/gebruikersnaam/projekten/vervoer/shuttle
+python3.9 dido_create_tables.py --project /data/gebruikersnaam/projekten/mijnprojekt/leverancier
 psql -h 10.10.12.12 -U gebruikersnaam -f work/sql/create-tables.sql vervoer
 ```
