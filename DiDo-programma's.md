@@ -24,7 +24,7 @@ Alle acties van DiDo vinden plaats vanuit een projekt, in elk DiDo programma gee
 ## Opties
 | Optie | Korte optie | Betekenis | Programma's |
 | ------ | ------ | ----- | ----- |
-| --project <folder> | -p | Geeft de projectfolder aan. Specificeer als een absoluut pad, bijv. /data/<user>/projekten/voorbeeld | alle |
+| --project \<folder> | -p | Geeft de projectfolder aan. Specificeer als een absoluut pad, bijv. /data/\<user>/projekten/voorbeeld | alle |
 | --compare compare / dump | -c | - dump: er wordt een dump gemaakt van de database op een specifieke data (zie --date optie) <br>- compare: vergelijkt de toestand van de database met een eerder gedumpte file     | dido_compare |
 | --date YYY-MM-DD | -d | datum waarop een dump moet worden gemaakt of een table moet worden vergeleken | dido_compare |
 | --reset | -r | Normaal wordt logging informatie aan de logfile toegevoegd. --reset wist eerst de bestaande logfile voordat deze beschreven wordt. | alle |
