@@ -59,7 +59,7 @@ RENAME_DATA:
     aantal:                  {"re": True, "(.*)-": "-\\1"}
 
 ### Parameters for dido-import
-# LIMITATIONS faciliteert het instellen van limieten zodat getest kan worden op
+# LIMITS faciliteert het instellen van limieten zodat getest kan worden op
 # een beperkte hoeveelheid data of dat afgebroken wordt als er teveel fouten zijn gedetekteerd
 LIMITS:
   max_rows: 0 # <1 = read all rows
@@ -94,7 +94,7 @@ Specifeert het type van de levering met additionele parameters:
   - mutation_key: een unieke sleutel voor een record; hij is uniek voor een geschiedenis van een record. Er bestaat er echter maar maximaal een die nu geldig is, als het record is verwijderd dan is er geen record met dit recordnummer dat geldig is
   - mutation_instructions: indien de `mode` `mutation` is, dan is dit een lijst met de namen van de kolommen die het type van de mutat ie aangeven. Bijvoorbeeld voor postcodes is dit een kolom `type` waarin `insert`, `delete` of `mutate` de opties van de mutatie zijn. Voor andere api's kan dit een andere betekenis hebben.
 
-### origin
+#### origin
 Geeft aan waar de data vandaan komt. Kent een aantal opties:
   - input: `<file>`, `<table>` of `<api>`
   - source: de naam van de bron
@@ -134,13 +134,24 @@ De achterliggende reden is dat Postgres op geen enkele manier een komma acceptee
 ```
 RENAME_DATA:
   leverancier:
-    kalenderdag:             {"re": True, "^00000000$":"99991231", "^0$": "99991231", "^$": "99991231"}
+    kalenderdag:             {"re": True, "^00000000$":"99991231", "^0$": "99991231"}
     leeftijd_in_jaren:       {"re": True, "(.*)-": "-\\1"}
-    aantal:                  {"re": True, "(.*)-": "-\\1"}```
+    aantal:                  {"re": True, "(.*)-": "-\\1"}
+    <date>:                  {"00000000":"29991231", "0": "29991231"}
+
 ```
-Deze optie maakt het mogelijk om data te wijzigen die anders tot fouten zouden leiden bij het inlezen door Postgres. P-Direkt levert data aan waarin in een datum veld 8 nullen, of 1 nul, of een leeg veld betekent dat de data missing is. In alle gevallen lleidt dat toto het afbreken van het inleesproces door Postgres. Om dat te voorkomen worden sommige datumkolommen `gerenamed` naar `99991231` (in ons geval de definitie van missing data). 
+Deze optie maakt het mogelijk om data te wijzigen die anders tot fouten zouden leiden bij het inlezen door Postgres. P-Direkt levert data aan waarin in een datum veld 8 nullen, of 1 nul betekent dat de data ver in de toekomst ligt In alle gevallen leidt dat tot het afbreken van het inleesproces door Postgres omdat er een ISO datum wordt verwacht. Om dat te voorkomen worden sommige datumkolommen `gerenamed` naar `99991231`. 
 
 Ook worden data aangeleverd met een min(-) teken aan het eind van het getal in plaats van ervoor. Met `{"re": True, "(.*)-": "-\\1"}` wordt het min-tekent voor het getal gezet. In beide voorbeelden wordt gebruik gemaakt van [regular expressions](https://regex101.com/).
+
+Indien een datatype tussen \<...> wordt gezet dan worden alle kolommen van dat datatype geconverteerd. In de logfile valt terug te lezen welke kolommen tot dat type behoren en worden geconverteerd.
+
+Door 
+
+#### Lege cellen worden NULL bij niet-tekst
+Voor alle types behalve tekst wordt afgedwongen dat ze NULL worden in de postgres database. Dat gebeurt met SQL instructie FORCE NULL bij het inlezen van de .csv datafile.
+
+Voor tekst types betekent een leeg veld een veld met een lege string.
 
 # Volgorde van de bewerkingen
 
@@ -150,8 +161,19 @@ Ook worden data aangeleverd met een min(-) teken aan het eind van het getal in p
 3. Konversie van decimale komma naar decimale punt indien dat aan de orde is
 4. Data renaming
 
-#### LIMITS
+### LIMITS
 - max_rows: n betekent dat de eerste n rijen worden ingelezen. Handig voor het testen van grote files. n = 0 betekent dat alles wordt ingelezen.
 - max_errors: 1000 geeft aan dat als er meer dan 1000 fouten worden ontdekt dat de bewerking wordt afgebroken. Als er zoveel fouten optreden dan is er meestal iets misgegaan bij het datatype o.i.d.
+
+### Bestaande leveringen negeren
+Indien een levering reeds bestaat in de database dan wordt deze genegeerd. De `levering_rapportageperiode` wordt gebruikt om te kijken of er al een levering bestaat. Dat is handig want op die manier kunnen aan een bestaande `delivery.yaml` telkens nieuwe leveringen worden toegevoegd zonder dat de oude leveringen worden overschreven en zelfs zonder dat de data voor de oude leveringen hoeft te bestaan.
+
+Wanneer de gebruiker toch nieuwe oude leveringen wil controleren dan kan dat door de `ENFORECE_`parameters te gebruiken. Indien die op `yes` staan dan wordt de controle uitgevoerd.
+```
+ENFORCE_PREP_IF_TABLE_EXISTS: yes
+ENFORCE_IMPORT_IF_TABLE_EXISTS: yes
+```
+**Waarschuwing**: de gebruiker moet er zelf voor zorgen dat de oude leveringen worden verwijderd met behulp van `dido_remove.py` voor specifieke leveringen of door eerst alle data weg te halen, deze opnieuw op te bouwen met `create_tables.py` waarna de bewuste leveringen worden ingelezen met `psql`.
+
 
 
