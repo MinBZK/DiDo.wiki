@@ -160,10 +160,11 @@ Voor tekst types betekent een leeg veld een veld met een lege string.
 2. Alle spaties links en rechts wegstrippen indien dat gespecificeerd is
 3. Konversie van decimale komma naar decimale punt indien dat aan de orde is
 4. Data renaming
+5. Lege velden van niet tekst kolommen worden geconverteerd naar NULL
 
 ### LIMITS
 - max_rows: n betekent dat de eerste n rijen worden ingelezen. Handig voor het testen van grote files. n = 0 betekent dat alles wordt ingelezen.
-- max_errors: 1000 geeft aan dat als er meer dan 1000 fouten worden ontdekt dat de bewerking wordt afgebroken. Als er zoveel fouten optreden dan is er meestal iets misgegaan bij het datatype o.i.d.
+- max_errors: 1000 geeft aan dat als er meer dan 1000 fouten worden ontdekt dat de bewerking wordt afgebroken. Als er zoveel fouten optreden dan is er meestal iets misgegaan bij het datatype o.i.d. Ook worden alle fouten gelogd. Het loggen van miljoenen fouten kan uren, zo niet dagen duren. En nee, DiDo hangt dan niet.
 
 ### Bestaande leveringen negeren
 Indien een levering reeds bestaat in de database dan wordt deze genegeerd. De `levering_rapportageperiode` wordt gebruikt om te kijken of er al een levering bestaat. Dat is handig want op die manier kunnen aan een bestaande `delivery.yaml` telkens nieuwe leveringen worden toegevoegd zonder dat de oude leveringen worden overschreven en zelfs zonder dat de data voor de oude leveringen hoeft te bestaan.
