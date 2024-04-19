@@ -1,6 +1,6 @@
 # DiDo Inleiding
 
-DiDo staat voor Data in Data out. Het faciliteert de gebruiker in het opslaan van data in het Datawarehouse en het maken van dokumentatie over die data. Als we uitgaan van de drie fasen van data-opslag: 
+DiDo staat voor Data in Data out. Het faciliteert de gebruiker in het opslaan van data in het Datawarehouse en het maken van dokumentatie over die data. 
 
 DiDo kent twee fasen:
 
@@ -12,13 +12,13 @@ Daarnaast zijn er een aantal hulpprogramma's die het omgaan met leveranciers en 
 ## 1. Data Definitie
 
 Uitgangspunt van DiDo is dat data wordt opgeslagen als een tabel in Postgres. Daartoe moet eerst die tabel worden gedefinieerd. Daar zijn de volgende onderdelen voor nodig:
-- een DiDo projeckt in Gitlab. Dat projekt wordt gekloond in jouw `projects` directory. Lees de [snelstart](Snelstart) hoe je snel; zo'n projekt kunt aanmaken.
-- Er is een [config file](<Config file>) waarin de definities te vinden zijn, ook wordt verwezen naar de [schemafile](<Schema file>) en [meta definities](<Meta file>)
+- een DiDo projekt in Gitlab. Dat projekt wordt gekloond in jouw `projects` directory. Lees de [snelstart](Snelstart) hoe je snel; zo'n projekt kunt aanmaken.
+- Er is een [config file](<Config file>) waarin de definities te vinden zijn
 - Er is een [dataschema](Schemafile) met de beschrijvingen van de kolommen van de tabel.
 - Er is een [metafile]<Meta file>) waarin gegevens over de in te richten tabel te vinden zijn.
-- Met het programma `dido_create_tables.py` kun je de tabellen aanmaken. Je moet aan `dido_create_tables` de `-p` parameter opgeven gevolgd door het pad waar het projekt is te vinden.
+- Met het programma `dido_create_tables.py` kun je de tabellen aanmaken. Je moet aan `dido_create_tables` de `-p` parameter opgeven gevolgd door het pad waar het projekt is te vinden (het projekt dat je hebt gekllond in jouw `projects` directory).
 
-Van elke tabel moet minstens worden gedefinieerd:
+Van elke tabel moet in de [dataschema](Schemafile) minstens worden gedefinieerd:
 
 - de naam en betekenis van de tabel
 - De namen van elke kolom
