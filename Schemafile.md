@@ -5,7 +5,7 @@ De schemafile wordt als beschrijving van de database opgeslagen als \<leverancie
 De minimaal verplichte attributen zijn `kolomnaam`, `datatype` en `beschrijving`. Een lijst met alle attributen volgt hieronder:
 - kolomnaam - De `kolomnaam` is een valide postgres kolomnaam. Als deze ontbreekt dan wordt gekeken of deze voorkomt in `leverancier_kolomnaam`. Zo ja dan wordt deze gekopieerd, anders wordt het programma afgebroken. Een postgresnaam bevat uitsluitend alfanumerieke tekens en een '_', begint met een letter, hoofdletters worden kleine letters, alle andere tekens worden geconverteerd naar '_', meerdere voorkomens van '_' worden er een. Leidt dit tot niets dan wordt `kolom_` gevolgd door een random nummer van 4 cijfers gegenereerd. 
 - code_attribuut - een uniek identifikatienummer voor deze tabel.
-- code_bronbestand - een unieke identifikatie voor de tabel, deze wordt gehaald uit de [meta data]() file  .     
+- code_bronbestand - een unieke identifikatie voor de tabel, deze wordt gehaald uit de [meta data](Metafile) file  .     
 - code_attribuut_sleutel - een samenvoeging van `code_bronbestand` met `code_attribuut`.
 - datatype - Voor `datatype` geldt dat er slechts een beperkt aantal mogen worden gebruikt (zie [bootstrap-program.yaml](Nieuw projekt)). Als die ontbreekt dan wordt gekeken naar `leverancier_kolomtype`. Als deze voorkomt wordt deze geconverteerd volgens de instructies in de [config.yaml file](<Config file>) en naar datatype gekopieerd.
 - leverancier_kolomnaam - kan gebruik worden als reminder of als basis voor een postgres kolomnaam, zie kolomnaam.
