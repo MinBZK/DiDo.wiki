@@ -2,34 +2,37 @@ Bevat configuratie-opties voor DiDo programma's. Te vinden in `<projekt folder>/
 
 Config.yaml bevat een aantal sekties met specifikaties.
 
-## Projekt specs
-De naam van het project wordt gebruikt in tabeldefinities en dokumentatiefiles. Zorg ervoor dat het een woord is, beginnend met een letter, verder alleen letters, cijfers en underscores (liever niet). De ROOT_DIR en WORK_DIR zijn subdirectories zijn relatief t.a.v. de PROJECT_DIRECTORY zoals gespecificeerd de -p/--project optie bij het opstarten van het programma.
-
-```
-PROJECT_NAME: voorbeeld
-ROOT_DIR: root
-WORK_DIR: work
-```
-
 ## Leveranciers
-Specificeer de leveranciers en per leverancier de file waarin de specifikatie van de de tabel staat. 
+Uitgangspunt van DiDo is dat er een of meer leveranciers zijn waarvan elke leverancier een of meer projekten kent. Elk projeft leidt tot precies een tabel met data in de database. Die ene data tabel heeft daarnaast nog een aparte tabel met een beschrijving van alle kolommen zoals datatype, kolomnaam, kolombeschrijving, AVG-nivo, etc.  
+
+in config.yaml worden leveranciers gespecificeerd onder het kopje `SUPPLIERS` met daaronder (2 spaties inspringen) de namen van de leveranciers. Per leverancier worden de projekten (minstens een) gedefinieerd.
 
 ```
 SUPPLIERS:
-  leverancier_1:
-    schema_file: Bronanalyse_Leverancier_1
-  leverancier_2:
-    schema_file: Bronanalyse_Leverancier_2
-  leverancier_3:
-    schema_file: Bronanalyse_Leverancier_3
+  leverancier1:
+    project1
+       schema_file: Bronanalyse_Leverancier1_project1
+    project2:
+       schema_file: Bronanalyse_Leverancier1_project2
+  leverancier12:
+    project1:
+      schema_file: Bronanalyse_Leverancier2_project1
+  leverancier3:
+    project1:
+      schema_file: Bronanalyse_Leverancier3_project1
 ```
 
-In het bovenstaande voorbeeld is er een leverancier `leverancier_1` met als als schemafile `Bronanalyse_Leverancier_1`. Dat betekent een aantal zaken:
-- de root directory bevat een subdirectory `leverancier_1`
-- deze bevat twee files
-  - de [schemafile](Schemafile) `Bronanalyse_Leverancier_1.schema.csv`
-  - de [metafile](Metafile) `Bronanalyse_Leverancier_1.meta.csv`
+In het bovenstaande voorbeeld is er een leverancier `leverancier1` met als als schemafile `Bronanalyse_Leverancier1`. Dat betekent een aantal zaken:
+- de root directory bevat een subdirectory `leverancier1`
+- deze bevat vier files
+  - de [schemafile](Schemafile) `Bronanalyse_Leverancier1_project1.schema.csv`
+  - de [metafile](Metafile) `Bronanalyse_Leverancier1_project1.meta.csv`
+  - de [schemafile](Schemafile) `Bronanalyse_Leverancier1_project2.schema.csv`
+  - de [metafile](Metafile) `Bronanalyse_Leverancier1_project2.meta.csv`
 
+**Naam conventies**
+- leveranciers- en projektnamen mogen uitsluitend uit letters en cijfers bestaan. Ieder ander teken kan later in de verwerking een probleem opleveren omdat bijvoorbeeld underscores (_) worden gebruikt om delen van de naam uit bijvoorbeeld een tabelnaam te filteren. 
+- 
 
 ## Datatype conversie
 DiDo staat een beperkt aantal postgrestypes toe. Welke types dat zijn wordt gedefinieerd in de [dido.yaml file](DiDo bootstrap file) in de config ditrectory van het dido projekt zelf (dus niet jouw voorbeeldprojekt dat we nu aan het nespreken zijn). De DiDo-beheerder kan de types naar jouw wens aanpassen. 
@@ -51,6 +54,15 @@ DATATYPES:
     DEC:  numeric  # float?
     CURR: numeric  # float?
 ```
+
+## Projekt specs
+De naam van het project wordt gebruikt in tabeldefinities en dokumentatiefiles. Zorg ervoor dat het een woord is, beginnend met een letter, verder alleen letters, cijfers en underscores (liever niet). De ROOT_DIR en WORK_DIR zijn subdirectories zijn relatief t.a.v. de PROJECT_DIR zoals gespecificeerd de -p/--project optie bij het opstarten van het programma.
+
+```
+ROOT_DIR: root
+WORK_DIR: work
+```
+
 
 ## Database servers
 DiDo onderscheidt drie databasestromen:
