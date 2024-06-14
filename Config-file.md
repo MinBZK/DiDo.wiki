@@ -55,7 +55,7 @@ DATATYPES:
 ```
 
 ## Projekt specs
-De naam van het projekt wordt gebruikt in tabeldefinities en dokumentatiefiles. Zorg ervoor dat het een woord is, beginnend met een letter, verder alleen letters en cijfers. De ROOT_DIR en WORK_DIR zijn subdirectories zijn relatief t.a.v. de PROJECT_DIR zoals gespecificeerd de -p/--project optie bij het opstarten van het programma.
+De ROOT_DIR en WORK_DIR zijn subdirectories zijn relatief t.a.v. de PROJECT_DIR zoals gespecificeerd de -p/--project optie bij het opstarten van het programma. ROOT_DIR bevat specificaties die door de diverse DiDo applikaties worden ingelezen en vervolgens worden verwerkt en bewaard in de WORK_DIR. 
 
 ```
 ROOT_DIR: root
