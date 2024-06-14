@@ -1,4 +1,4 @@
-Bevat configuratie-opties voor DiDo programma's. Te vinden in `\<projekt folder>/config/config.yaml`.
+Bevat configuratie-opties voor DiDo programma's. Te vinden in ```\<projekt folder>/config/config.yaml```.
 
 Config.yaml bevat een aantal sekties met specifikaties.
 
