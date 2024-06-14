@@ -24,6 +24,7 @@ Bevat alle Postgres types die geaccepteerd worden door DiDo en het basistype waa
 - het basistype is ook een subtype, van zichzelf
 - de datakontroles van ieder subtype zijn gebaseerd op de kontrole van het basistype.
 
+```
 SUB_TYPES:
   integer: [integer, bigint]
   real: [real, double precision, numeric, decimal]
@@ -53,7 +54,7 @@ DIDO_VERSION_PATCH: 0
 
 ###SERVERS
 
-De hosts die mogen worden gebruikt in het HOST statement van de [config.yaml](config) file.
+De hosts die mogen worden gebruikt in het HOST statement van de [config.yaml](Config file) file.
 
 ```
 SERVERS:
