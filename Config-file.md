@@ -1,11 +1,9 @@
-Bevat configuratie-opties voor DiDo programma's. Te vinden in ```\<projekt folder>/config/config.yaml```.
-
-Config.yaml bevat een aantal sekties met specifikaties.
+Bevat configuratie-opties voor een DiDo projekt. Te vinden in `\<projekt folder>/config/config.yaml`.
 
 ## Leveranciers
-Uitgangspunt van DiDo is dat er een of meer leveranciers zijn waarvan elke leverancier een of meer projekten kent. Elk projeft leidt tot precies een tabel met data in de database. Die ene data tabel heeft daarnaast nog een aparte tabel met een beschrijving van alle kolommen zoals datatype, kolomnaam, kolombeschrijving, AVG-nivo, etc.  
+Uitgangspunt van DiDo is dat er een of meer leveranciers zijn waarvan elke leverancier een of meer projekten kent. Elk projekt leidt tot precies een tabel met data in de database. Die ene data tabel heeft daarnaast nog een aparte tabel met een beschrijving van alle kolommen zoals datatype, kolomnaam, kolombeschrijving, AVG-nivo, etc.  
 
-in config.yaml worden leveranciers gespecificeerd onder het kopje `SUPPLIERS` met daaronder (2 spaties inspringen) de namen van de leveranciers. Per leverancier worden de projekten (minstens een) gedefinieerd.
+In config.yaml worden leveranciers gespecificeerd onder het kopje `SUPPLIERS` met daaronder (2 spaties inspringen) de namen van iedere leverancier. Per leverancier worden de projekten (minstens een) gedefinieerd.
 
 ```
 SUPPLIERS:
@@ -30,8 +28,10 @@ In het bovenstaande voorbeeld is er een leverancier `leverancier1` met als als s
   - de [schemafile](Schemafile) `Bronanalyse_Leverancier1_project2.schema.csv`
   - de [metafile](Metafile) `Bronanalyse_Leverancier1_project2.meta.csv`
 
-**Naam conventies**
+**Conventies**
 - leveranciers- en projektnamen mogen uitsluitend uit letters en cijfers bestaan. Ieder ander teken kan later in de verwerking een probleem opleveren omdat bijvoorbeeld underscores (_) worden gebruikt om delen van de naam uit bijvoorbeeld een tabelnaam te filteren. 
+- Aanbevolen wordt om voor ieder DiDo-projekt een Gitlab projekt aan te maken. Verder wordt aangeraden om per DiDo projekt een leverancier te specificeren en per leverancier een projekt. Er kunnen redenen zijn om hiervan af te wijken. De reden om meerdere projekten bij een leverancier toe te staan is gelegen in de referentiedata van P-Direkt. Dat zijn ongeveer 40 tabellen die elke keer opnieuw worden meegeleverd. Omdat het om veel tabellen gaat met soms heel weinig data is de mogelijkheid geboden om al deze kleine files als een geheel in DiDo te verwerken en als een DiDo-projekt in Gitlab op te slaan.
+
 
 ## Datatype conversie
 DiDo staat een beperkt aantal postgrestypes toe. Welke types dat zijn wordt gedefinieerd in de [dido.yaml file](DiDo bootstrap file) in de config directory van het dido projekt zelf (dus niet jouw voorbeeldprojekt dat we nu aan het nespreken zijn). De DiDo-beheerder kan de types naar jouw wens aanpassen. 
