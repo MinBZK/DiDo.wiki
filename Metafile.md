@@ -11,7 +11,7 @@ De metafile is een .csv file die een aantal attributen de leverancier beschrijft
 | Bronbestand leverancier | rws | Leverancier | 
 | Bronbestand formaat | csv | Type leveringsformaat, momenteel wordt alleen `csv` herkend | 
 | Bronbestand decimaal | . | Decimale punt of komma | 
-| Bronbestand frequentielevering | H | Zie [leveringsperiode](Levering rapportageperiode) | 
+| Bronbestand frequentielevering | H | Zie [leveringsperiode](<Levering rapportageperiode>) | 
 | Bronbestand aantal attributen | 14 | Aantal attributen van een levering | 
 | Bronbestand gemiddeld aantal records | 0 | Nodig voor sanity checks | 
 | Bronbestand voorlooprecord | No |  | 
