@@ -33,3 +33,8 @@ DELIVERIES:
           input: <file>
           source: mutations inc
 ```
+
+Het kopje `delivery_tpe` geeft aan of een levering een mutatie is of niet. Deze kent de volgende opties:
+- `mode` - `mutate` of `input` (default). By `mutate` wordt een mutatielevering verwacht waarbij een extra kolom (die niet is gespecificeerd in het schemabestand) wordt gedefinieerd die de mutatie_instructies verwacht. Bij `mutate` moeten nog de volgende opties worden gespecificeerd:
+- `mutation_key` - kolomnaam van de index key 
+- `mutation_instructions` - een lijst met een kolomnaam die de mutatieinstruktiesbevat. De enige instrukties waar DiDo nu iets mee kan zijn `Insert`, 'Delete` en 'Update`.
