@@ -14,9 +14,9 @@ Daarnaast zijn er een aantal hulpprogramma's die het omgaan met leveranciers en 
 Uitgangspunt van DiDo is dat data wordt opgeslagen als een tabel in Postgres. Daartoe moet eerst die tabel worden gedefinieerd. Daar zijn de volgende onderdelen voor nodig:
 - Een DiDo projekt in Gitlab. Dat projekt wordt gekloond in jouw `projects` directory. Lees de [snelstart](Snelstart) hoe je snel; zo'n projekt kunt aanmaken.
 - Elk DiDo programma verwijst vervolgens met de -p(roject) parameter naar die gekloonde directory
-- In die project directory is een `config` directory met daarin een `[config.yaml file](<Config file>)` file. Daarin vindt je verwijzingen naar [dataschema](Schemafile), [metafile](<Meta file>) en database servers.
+- In die project directory is een `config` directory met daarin een `[config.yaml file](<Config file>)` file. Daarin vindt je verwijzingen naar [dataschema](Schemafile), [metafile](Metafile) en database servers.
 - Er is een [dataschema](Schemafile) met de beschrijvingen van de kolommen van de tabel.
-- Er is een [metafile](<Meta file>) waarin gegevens over de in te richten tabel te vinden zijn.
+- Er is een [metafile](Metafile) waarin gegevens over de in te richten tabel te vinden zijn.
 - Met het programma `dido_create_tables.py` kun je de tabellen aanmaken. Je moet aan `dido_create_tables` de `-p` parameter opgeven gevolgd door het pad waar het projekt is te vinden (het projekt dat je hebt gekloond in jouw `projects` directory).
 
 Van elke tabel moet minstens worden gedefinieerd:
@@ -78,5 +78,5 @@ Dit gebeurt allemaal op de achtergrond. Dat maakt het mogelijk specifieke leveri
 - [Nieuw project](<Nieuw project>) - Aanmaken van een nieuw project.
 - [Projektstruktuur](Projektstruktuur) - Beschrijving van de projekstruktuur
 - [Verwerken levering](<Verwerken levering>) - Een nieuwe levering door DiDo laten controleren en opslaan in de database
-- Files - [schemafile](Schemafile), [metafile](<Meta file>), [bootstrapfile](Bootstrapfile), [configfile](<Config file>)
+- Files - [schemafile](Schemafile), [metafile](Metafile), [bootstrapfile](Bootstrapfile), [configfile](<Config file>)
 - [Logisch model ODL](<Logisch Model ODL) - Datamodel van de Operationele DataLaag.
