@@ -8,7 +8,7 @@ In config.yaml worden leveranciers gespecificeerd onder het kopje `SUPPLIERS` me
 ```
 SUPPLIERS:
   leverancier1:
-    project1
+    project1:
        schema_file: Bronanalyse_Leverancier1_project1
     project2:
        schema_file: Bronanalyse_Leverancier1_project2
