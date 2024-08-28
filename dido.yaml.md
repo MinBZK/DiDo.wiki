@@ -1,4 +1,4 @@
-DiDo.yaml is de configuratiefile voor DiDo. Elke DiDo applikatie leest de file in tijdens het opstarten. Indien de file verkeerd is gespecificeerd dan kan de DiDo applikatie crashen tijdens het opstarten.
+DiDo.yaml is de configuratiefile voor DiDo. Elke DiDo applikatie leest de file in tijdens het opstarten. Indien de file verkeerd is gespecificeerd dan kan elke DiDo applikatie crashen tijdens het opstarten.
 
 ###BASIC_TYPES:
 
