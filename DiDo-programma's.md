@@ -8,7 +8,7 @@ DiDo kent de volgende programma's.
 - **dido_import**.py - importeert de geprepareerde data en genereert datakwaliteitsdokumentatie en de SQL om de data in te lezen in de database. Gebruik psql om de data daadwerkelijk in de database in te lezen.
 - **dido_list**.py - geeft een overzicht van de leveranciers en leveranties van het projekt.
 - **dido_remove_delivery**.py - verwijdert een specifieke leverantie.
-- **dido_kill_supplier**.py - verwijdert een leverancier met al zijn tabellen uit de database. Is het tegenovergestelde van dido_create_tables.
+- **dido_kill_project**.py - verwijdert een projekt van een leverancier met al zijn tabellen uit de database. Is het tegenovergestelde van dido_create_tables.
 - **dido_compare**.py - wordt gebruikt voor testdoeleinden, voor de gebruiker niet relevant.
 
 Een DiDo programma wordt als volgt uitgevoerd:
@@ -31,7 +31,7 @@ Alle acties van DiDo vinden plaats vanuit een projekt, in elk DiDo programma gee
 | --supplier \<supplier name> | -s | naam van de leverancier waarmee iets moet gebeuren | dido_remove_delivery, dido_kill_supplier |
 | --target \<filename> | -t | Naam van de file waarin de dump plaatsvindt | dido_compare |
 | --view | -v | Laat de tabel zien die vergeleken wordt met een eerdere dump | dido_compare |
-| --yes | -y | Geef Ja op alle 'Weet u het zeker (Ja/nee)?' vragen. Nuttig voor shell scripts | dido_remove_delivery, dido_kill_supplier |
+| --yes | -y | Geef Ja op alle 'Weet u het zeker (Ja/nee)?' vragen. Nuttig voor shell scripts | dido_remove_delivery, dido_kill_project |
 
 ## Voorbeelden
 Initialiseer een project directory:
