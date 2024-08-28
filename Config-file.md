@@ -94,10 +94,38 @@ De [credentials](Credentials) worden als volgt opgehaald: eerst worden gekeken n
 
 De gebruiker kan een development server gebruiken of de productieserver. Dat wordt aangegeven met `HOST:` gevolgd door `datawarehouse-prd` of `datawarehouse-dev`. Wat de adressen van deze servers zijn wordt gespecificeerd in de [dido.yaml file](DiDo bootstrap file).
 
+## Eigen SQL code toevoegen
+Soms is het nodig om eigen SQL code toe te voegen bij het aanmaken van de tabellen, bijvoorbeeld om het eigenaarschap van de tabellen goed te regelen. Dat kan door het statement `SQL_SCRIPT \<filenaam>.yaml` toe te voegen aan de config file. Dit is een yaml file die in `ROOT_DIR/sql/leverancier` wordt geplaatst. deze file bevat twee statements: AFFECTED_TABLES en SQL. 
+
+AFFECTED_TABLES: [\<lijst met tabellen die de SQL statements betreffen>] of ['*']
+
+De tabelnamen zijn de tabellen die worden aangemaakt door `create-tables.py`. Dus namen van het type `leverancier_project_type_DATA|DESCRIPTION`. Voorbeeld:
+
+```
+AFFECTED_TABLES: [spendportaal_spend_schema_data, spendportaal_spend_schema_description]
+```
+De SQL-statementsDe worden alleen toegepast op de schema tabellen van leverancier `spendportaal` en project `spend`.
+
+SQL
+```
+SQL
+  1: SQL statement 1
+  2: SQL statement 2
+```
+De SQL statements worden toegepast op de AFFECTED_TABLES. Voor iedere tabel uit AFFECTED_TABLES worden alle SQL statements doorlopen. De SQL statements kennen twee variabelen: {schema} (het schema van de DATA_SERVER_CONFIG) en {table}: de naam van de tabel die op dat moment doorlopen wordt.
+
+
+
+
 ## Dokumentatie
 DiDo genereert op basis van de schema- en metafiles dokumentatie in markdown formaat. In principe worden alle kolommen getoond in die dokumentatie. Als je behoefte hebt aan slechts een beperkt aantal kolommen in de dokumentatie, of kolommen in een andere volgorde, specificeer dan welke kolommen je wilt zien in welke volgorde in de columns optie. Als deze een sterretje is ('*') is worden alle kolommen getoond.     
 
 ```
 # columns to show in documentation
 COLUMNS:  ['*']
+
+# Show only column name and description
+COLUMNS
+- kolomnaam
+- beschrijving
 ```
