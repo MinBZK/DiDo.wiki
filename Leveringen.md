@@ -1,4 +1,4 @@
-De `Delivery file` of leveringsfile beschrijft de specifieke levering. Elke levering wordt geprepareerd door `dido_data_prep.py` en geimporteerd in de tabel door `dido_import.py`. Beide programma's hebben naast de -p parameter die verwijst naar de projektmap voor het specifieke projekt nog een parameter -d nodig die verwijst naar de specifieke levereingsfile die te vinden is in de `data` map van de projektmap. Dit is, net als config.yaml, een .yaml file. Voorbeeld:
+De `Delivery file` of leveringsfile beschrijft de specifieke levering. Elke levering wordt geprepareerd en geimporteerd in de tabel door `dido_import.py`. Beide programma's hebben naast de -p parameter die verwijst naar de projektmap voor het specifieke projekt nog een parameter -d nodig die verwijst naar de specifieke levereingsfile die te vinden is in de `data` map van de projektmap. Dit is, net als config.yaml, een .yaml file. Voorbeeld:
 
     dido_import.py -p /data/user/projects/<jouw projekt> -d alle-leveringen-2024.yaml
 
