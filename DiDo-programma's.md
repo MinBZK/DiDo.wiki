@@ -36,10 +36,10 @@ Alle acties van DiDo vinden plaats vanuit een projekt, in elk DiDo programma gee
 ## Voorbeelden
 Initialiseer een project directory:
 ```
-python3.9 dido_init.py -p /data/gebruikersnaam/projekten/projekten/mijnprojekt/leverancier
+python3.9 dido_init.py -p /data/gebruikersnaam/projekten/odl/leverancier/projekt
 ```
 Genereer de tabellen en lees ze in met psql en gebruik hiervoor de ontwikkelserver (10.10.12.12).  
 ```
-python3.9 dido_create_tables.py --project /data/gebruikersnaam/projekten/mijnprojekt/leverancier
+python3.9 dido_create_tables.py --project /data/gebruikersnaam/projekten/odl/leverancier/projekt
 psql -h 10.10.12.12 -U gebruikersnaam -f work/sql/create-tables.sql vervoer
 ```
