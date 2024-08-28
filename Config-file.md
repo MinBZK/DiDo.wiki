@@ -108,13 +108,17 @@ De SQL-statementsDe worden alleen toegepast op de schema tabellen van leverancie
 
 SQL
 ```
-SQL
+SQL:
   1: SQL statement 1
   2: SQL statement 2
 ```
-De SQL statements worden toegepast op de AFFECTED_TABLES. Voor iedere tabel uit AFFECTED_TABLES worden alle SQL statements doorlopen. De SQL statements kennen twee variabelen: {schema} (het schema van de DATA_SERVER_CONFIG) en {table}: de naam van de tabel die op dat moment doorlopen wordt.
-
-
+De SQL statements worden toegepast op de AFFECTED_TABLES. Voor iedere tabel uit AFFECTED_TABLES worden alle SQL statements doorlopen. De SQL statements kennen twee variabelen: {schema} (het schema van de DATA_SERVER_CONFIG) en {table}: de naam van de tabel die op dat moment doorlopen wordt. Voorbeeld:
+```
+AFFECTED_TABLES: ['*']
+SQL:
+  1: GRANT SELECT ON TABLE {schema}.{table} FOR USER user;
+```
+Kent aan alle aangemaakte tabellen het SELECT recht toe aan gebruiker user.
 
 
 ## Dokumentatie
