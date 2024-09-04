@@ -5,7 +5,7 @@ DiDo werkt met leveranciers endataleveranties die in projekten verwerkt worden. 
 - *Kloon Gitlab projekt*: Kloon jouw Gitlab project in de net aangemaakte directory
 - *Run dido_init*: Maak een launcher aan in codeserver en run dido_init.py
 
-Data wordt in DiDo aangeleverd en in tabellen gezet. Elarnoldreinderske tabel vereist een projekt. Dat projekt wordt in Gitlab aangemaakt. Omdat DiDo uitsluitend de Operationele DataLaag (ODL) zijn Gitlab en de database op dezelfde manier ingericht. Elke tabel in ODL is een projekt waarvan de data geleverd wordt door een leverancier. Deze struktuur wordt strikt gehandhaafd in Postgres, Gitlab en, als je verstandig bent, ook in jouw eigen projekten. 
+Data wordt in DiDo aangeleverd en in tabellen gezet. Elke tabel vereist een projekt. Dat projekt wordt in Gitlab aangemaakt. Omdat DiDo uitsluitend de Operationele DataLaag (ODL) zijn Gitlab en de database op dezelfde manier ingericht. Elke tabel in ODL is een projekt waarvan de data geleverd wordt door een leverancier. Deze struktuur wordt strikt gehandhaafd in Postgres, Gitlab en, als je verstandig bent, ook in jouw eigen projekten. 
 
 # Nieuw Gitlab projekt
 In Gitlab ga je naar de groep `Techniek`, vervolgens naar de subgroep `DataStromen` en dan naar `ODL`. Onder Odl vindt je een een lijst met subgroepen van leveranciers, bijvoorbeeld `pdirekt`, `shuttel` en `co2consortium`. Staat jouw leverancier er niet tussen maak dan een nieuwe subgroep aan met jouw leverancier. Soms is er geen leverancier: voor CO2 data worden de gegevens van websites gehaald. Er is toen gekozen voor co2consortium om maar een leveranciersnaam te hebben. Hetzelfde geldt voor de spend gegevens: daar is gekozen voor spendportaal. 
