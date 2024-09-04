@@ -23,7 +23,7 @@ en kloon je projekt, bijvoorbeeld:
 git clone git@gitlab.dgdoobi.rijkscloud.nl:techniek/datastromen/odl/spendportaal/spend.git
 ```
 
-Als alles goed gaat  heb je nu het projekt gekloond onder de leverancier `spendportaal` en projek `spend`. 
+Als alles goed gaat  heb je nu het projekt gekloond onder de leverancier `spendportaal` en projekt `spend`. 
 
 # Run dido_init
 DiDo verwacht een bepaalde directory struktuur in je projekt met specifieke files. Die wordt aangemaakt met `dido_init.py` kompleet met templates voor `config.yaml`, `delivery.yaml` en de schema en meta files. 
