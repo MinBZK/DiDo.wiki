@@ -55,7 +55,7 @@ data
 
 
 # Run dido_init
-DiDo verwacht een bepaalde directory struktuur in je projekt met specifieke files. Die wordt aangemaakt met `dido_init.py` kompleet met templates voor [`config.yaml`](https://github.com/MinBZK/DiDo/wiki/Config-file), `delivery.yaml` en de schema en meta files. 
+DiDo verwacht een bepaalde directory struktuur in je projekt met specifieke files. Die wordt aangemaakt met `dido_init.py` kompleet met templates voor [`config.yaml`](https://github.com/MinBZK/DiDo/wiki/Config-file), [`delivery.yaml`](https://github.com/MinBZK/DiDo/wiki/Leveringen), de [schemafile](https://github.com/MinBZK/DiDo/wiki/Schemafile) en [metafile](https://github.com/MinBZK/DiDo/wiki/Metafile). 
 
 Begin met het aanmaken van een launcher onder codeserver. Klik in de meest linker balk met ikonen op het vierde ikoon ("bug" met pijltje) en vervolgens op de tandwieltje in het venster (Run and Debug) dat rechts van de knop verschijnt. De file `launch.json` opent. Je ziet zoiets als het onderstaande. 
 
