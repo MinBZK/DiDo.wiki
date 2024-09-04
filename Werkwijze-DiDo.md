@@ -5,7 +5,7 @@ DiDo werkt met leveranciers endataleveranties die in projekten verwerkt worden. 
 - *Kloon Gitlab projekt*: Kloon jouw Gitlab project in de net aangemaakte directory
 - *Run dido_init*: Maak een launcher aan in codeserver en run dido_init.py
 
-Data wordt in DiDo aangeleverd en in tabellen gezet. Elke tabel vereist een projekt. Dat projekt wordt in Gitlab aangemaakt. Omdat DiDo uitsluitend de Operationele DataLaag (ODL) zijn Gitlab en de database op dezelfde manier ingericht. Elke tabel in ODL is een projekt waarvan de data geleverd wordt door een leverancier. Deze struktuur wordt strikt gehandhaafd in Postgres, Gitlab en, als je verstandig bent, ook in jouw eigen projekten. 
+Data wordt in DiDo aangeleverd en in tabellen gezet. Elarnoldreinderske tabel vereist een projekt. Dat projekt wordt in Gitlab aangemaakt. Omdat DiDo uitsluitend de Operationele DataLaag (ODL) zijn Gitlab en de database op dezelfde manier ingericht. Elke tabel in ODL is een projekt waarvan de data geleverd wordt door een leverancier. Deze struktuur wordt strikt gehandhaafd in Postgres, Gitlab en, als je verstandig bent, ook in jouw eigen projekten. 
 
 # Nieuw Gitlab projekt
 In Gitlab ga je naar de groep `Techniek`, vervolgens naar de subgroep `DataStromen` en dan naar `ODL`. Onder Odl vindt je een een lijst met subgroepen van leveranciers, bijvoorbeeld `pdirekt`, `shuttel` en `co2consortium`. Staat jouw leverancier er niet tussen maak dan een nieuwe subgroep aan met jouw leverancier. Soms is er geen leverancier: voor CO2 data worden de gegevens van websites gehaald. Er is toen gekozen voor co2consortium om maar een leveranciersnaam te hebben. Hetzelfde geldt voor de spend gegevens: daar is gekozen voor spendportaal. 
@@ -26,14 +26,54 @@ git clone git@gitlab.dgdoobi.rijkscloud.nl:techniek/datastromen/odl/spendportaal
 Als alles goed gaat  heb je nu het projekt gekloond onder de leverancier `spendportaal` en projek `spend`. 
 
 # Run dido_init
-DiDo verwacht een bepaalde directory struktuur in je projekt met specifieke files. Die wordt
+DiDo verwacht een bepaalde directory struktuur in je projekt met specifieke files. Die wordt aangemaakt met `dido_init.py` kompleet met templates voor `config.yaml`, `delivery.yaml` en de schema en meta files. 
 
-De *volledige* padnaam naar het projekt heb je nodig voor codeserver. Die kun je opvragen door `pwd` in de terminal in te tikken:
+Begin met het aanmaken van een launcher onder codeserver. Klik in de meest linker balk met ikonen op het vierde ikoon ("bug" met pijltje) en vervolgens op de tandwieltje in het venster (Run and Debug) dat rechts van de knop verschijnt. De file `launch.json` opent. Je ziet zoiets als het onderstaande. 
+
+```
+    "configurations": [
+        {
+            "name": "DiDo: Current File",arnoldreinders
+            "type": "python",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+```
+Kopieer deze informatie en plak dat achter deze (vergeet geen koma te plaatsen). Pas deze aan aan je nieuwe projekt (we nemen even `spend` als voorbeeld):
+
+```
+    "configurations": [
+        {
+            "name": "Current File",
+            "type": "python",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Spend",
+            "type": "python",
+            "request": "launch",
+            "program": "${file}",
+            "args": [
+                "-p", "/data/jouwvoornaamachternaam/projects/odl/spendportaal/spend",
+                "-d", "delivery.yaml"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+```
+De *volledige* padnaam naar het projekt kun je opvragen door `pwd` in de terminal in te tikken:
 
 ```
 $ pwd
-/data/arnoldreinders/projects/odl/spendportaal/spend
+/data/jouwvoornaamachternaam/projects/odl/spendportaal/spend
 ```
 
-Selekteer de output van `pwd`, klik met je rechtermuisknop op de geselekteerde tekst en selekteer `Copy`. 
+Selekteer de output van `pwd`, klik met je rechtermuisknop op de geselekteerde tekst en selekteer `Copy`. Nu kun je de padnaam in de launcher plaatsen. Save `launch.json` en sluit deze. Kies in het `Run and Debug` window voor de optie `Spend` (die je er nu hebt bijgemaakt). Open dido_init.py en run deze. Er worden een paar vragen gesteld en vervolgens worden de noodzakelijke directories gegenereerd.
+
+
 
