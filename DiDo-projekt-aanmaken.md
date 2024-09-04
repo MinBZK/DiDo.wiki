@@ -105,5 +105,5 @@ $ pwd
 
 Selekteer de output van `pwd`, klik met je rechtermuisknop op de geselekteerde tekst en selekteer `Copy`. Nu kun je de padnaam in de launcher plaatsen. Save `launch.json` en sluit deze. Kies in het `Run and Debug` window voor de optie `Spend` (die je er nu hebt bijgemaakt). Open dido_init.py en run deze. Er worden een paar vragen gesteld en vervolgens worden de noodzakelijke directories gegenereerd.
 
-
-
+# DiDo en de database
+DiDo projekten komen in de database `Data` terecht in schema `odl`. Dit doet het programma `dido_create`. Voor elk projekt worden tabellen geproduceerd die beginnen met `leveranciersnaam_projektnaam`. Dit wordt gevolgd door type tabel (`schema`, `meta`, `datakwaliteit` en `levering`), bijvoorbeeld `spendportaal_spend_schema`. Elke tabel heeft een tabel die de data bevat: `spendportaal_spend_schema_data` en de beschrijving van de tabel: `spendportaal_spend_schema_description`. Per projekt worden er 8 tabellen in de database gezet. 
