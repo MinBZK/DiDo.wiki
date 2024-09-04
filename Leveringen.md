@@ -169,9 +169,8 @@ Voor tekst types betekent een leeg veld een veld met een lege string.
 ### Bestaande leveringen negeren
 Indien een levering reeds bestaat in de database dan wordt deze genegeerd. De `levering_rapportageperiode` wordt gebruikt om te kijken of er al een levering bestaat. Dat is handig want op die manier kunnen aan een bestaande `delivery.yaml` telkens nieuwe leveringen worden toegevoegd zonder dat de oude leveringen worden overschreven en zelfs zonder dat de data voor de oude leveringen hoeft te bestaan.
 
-Wanneer de gebruiker toch nieuwe oude leveringen wil controleren dan kan dat door de `ENFORECE_`parameters te gebruiken. Indien die op `yes` staan dan wordt de controle uitgevoerd.
+Wanneer de gebruiker toch leveringen wil controleren omdanks dat deze al in de database is opgeslagen dan kan dat door de `ENFORCE_`parameter te gebruiken. Indien die op `yes` staan dan wordt de controle uitgevoerd.
 ```
-ENFORCE_PREP_IF_TABLE_EXISTS: yes
 ENFORCE_IMPORT_IF_TABLE_EXISTS: yes
 ```
 **Waarschuwing**: de gebruiker moet er zelf voor zorgen dat de oude leveringen worden verwijderd met behulp van `dido_remove.py` voor specifieke leveringen of door eerst alle data weg te halen, deze opnieuw op te bouwen met `create_tables.py` waarna de bewuste leveringen worden ingelezen met `psql`.
