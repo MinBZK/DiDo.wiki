@@ -95,7 +95,8 @@ Kopieer deze informatie en plak dat achter deze (vergeet geen koma te plaatsen).
             "justMyCode": true
         }
 ```
-De *volledige* padnaam naar het projekt kun je opvragen door `pwd` in de terminal in te tikken:
+Er is voor DiDo geen manier om te weten waar je projekt staat. Daarom moet je een launcher aanmaken waarin als argument het absolute pad naar je projektdirectory wordt vermeld. 
+De *volledige* padnaam naar het projekt kun je snel opvragen door `pwd` in de terminal in te tikken:
 
 ```
 $ pwd
