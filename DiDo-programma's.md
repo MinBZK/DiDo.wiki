@@ -28,7 +28,7 @@ Alle acties van DiDo vinden plaats vanuit een projekt, in elk DiDo programma gee
 | --delivery \<filenaam> | -d | Naam van de delivery file die moet worden ingelezen | dido_import |
 | --date YYYY-MM-DD |  | datum waarop een dump moet worden gemaakt of een table moet worden vergeleken | dido_compare |
 | --reset | -r | Normaal wordt logging informatie aan de logfile toegevoegd. --reset wist eerst de bestaande logfile voordat deze beschreven wordt. | alle |
-| --supplier \<supplier name> | -s | naam van de leverancier waarmee iets moet gebeuren | dido_remove_delivery, dido_kill_supplier |
+| --supplier \<supplier name> | -s | naam van de leverancier waarmee iets moet gebeuren | dido_remove_delivery, dido_kill_project |
 | --target \<filename> | -t | Naam van de file waarin de dump plaatsvindt | dido_compare |
 | --view | -v | Laat de tabel zien die vergeleken wordt met een eerdere dump | dido_compare |
 | --yes | -y | Geef Ja op alle 'Weet u het zeker (Ja/nee)?' vragen. Nuttig voor shell scripts | dido_remove_delivery, dido_kill_project |
