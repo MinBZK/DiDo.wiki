@@ -4,8 +4,7 @@ DiDo kent de volgende programma's.
 
 - **dido_init**.py - initialiseert een lege projekt folder en plaatst in de config folder een generieke config.yaml file.
 - **dido_create_tables**.py - leest een schema file in en genereert de datadefinities voor de wiki en in SQL voor de database. Gebruik psql om de SQL uit te voeren.
-- **dido_data_prep**.py - prepareert een datalevering van een leverancier voor import.
-- **dido_import**.py - importeert de geprepareerde data en genereert datakwaliteitsdokumentatie en de SQL om de data in te lezen in de database. Gebruik psql om de data daadwerkelijk in de database in te lezen.
+- **dido_import**.py - prepreert en importeert de data en genereert datakwaliteitsdokumentatie en de SQL om de data in te lezen in de database. Gebruik psql om de data daadwerkelijk in de database in te lezen.
 - **dido_list**.py - geeft een overzicht van de leveranciers en leveranties van het projekt.
 - **dido_remove_delivery**.py - verwijdert een specifieke leverantie.
 - **dido_kill_project**.py - verwijdert een projekt van een leverancier met al zijn tabellen uit de database. Is het tegenovergestelde van dido_create_tables.
