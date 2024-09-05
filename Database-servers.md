@@ -3,7 +3,7 @@ DiDo onderscheidt drie databasestromen:
 2. de DiDo database waar alle leveringen met hun verwerkingsinformatie in worden opgeslagen
 3. de foreign database, die bevat de tabellen die in DiDo moeten worden geimporteerd
 
-In [config.yaml]() worden deze drie servers gedefinieerd. 
+In [config.yaml](https://github.com/MinBZK/DiDo/wiki/Config-file) worden deze drie servers gedefinieerd. 
 Voorbeeld:
 ```
 SERVER_CONFIGS:
