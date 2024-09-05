@@ -18,7 +18,7 @@ python3.9 dido_create_tables.py --project \<projectfolder>
 Elk programma kent een of meer opties. Hiermee kan de gebruiker een aantal zaken aan het programma meegeven of het verloop van de uitvoering veranderen.
 
 ## Projekt folder
-Alle acties van DiDo vinden plaats vanuit een projekt, in elk DiDo programma geef je die aan met -p/--project. Zie [snelstart](Snelstart) hoe een DiDo projekt aan te maken.
+Alle acties van DiDo vinden plaats vanuit een projekt, in elk DiDo programma geef je die aan met -p/--project. 
 
 ## Opties
 | Optie | Korte optie | Betekenis | Programma's |
