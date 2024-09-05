@@ -30,7 +30,7 @@ In het bovenstaande voorbeeld is er een leverancier `leverancier1` met als als s
 
 **Conventies**
 - leveranciers- en projektnamen mogen uitsluitend uit letters en cijfers bestaan. Ieder ander teken kan later in de verwerking een probleem opleveren omdat bijvoorbeeld underscores (_) worden gebruikt om delen van de naam uit bijvoorbeeld een tabelnaam te filteren. 
-- Aanbevolen wordt om voor ieder DiDo-projekt een Gitlab projekt aan te maken. Verder wordt aangeraden om per DiDo projekt een leverancier te specificeren en per leverancier een projekt. Er kunnen redenen zijn om hiervan af te wijken. De reden om meerdere projekten bij een leverancier toe te staan is gelegen in de referentiedata van P-Direkt. Dat zijn ongeveer 40 tabellen die elke keer opnieuw worden meegeleverd. Omdat het om veel tabellen gaat met soms heel weinig data is de mogelijkheid geboden om al deze kleine files als een geheel in DiDo te verwerken en als een DiDo-projekt in Gitlab op te slaan.
+- Aanbevolen wordt om voor ieder [DiDo-projekt een Gitlab projekt](https://github.com/MinBZK/DiDo/wiki/2.-DiDo-projekt-aanmaken) aan te maken. Verder wordt aangeraden om per DiDo projekt een leverancier te specificeren en per leverancier een projekt. Er kunnen redenen zijn om hiervan af te wijken. De reden om meerdere projekten bij een leverancier toe te staan is gelegen in de referentiedata van P-Direkt. Dat zijn ongeveer 40 tabellen die elke keer opnieuw worden meegeleverd. Omdat het om veel tabellen gaat met soms heel weinig data is de mogelijkheid geboden om al deze kleine files als een geheel in DiDo te verwerken en als een DiDo-projekt in Gitlab op te slaan.
 
 
 ## Datatype conversie
